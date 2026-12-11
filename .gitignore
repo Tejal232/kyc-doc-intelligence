@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+*.pem
+.aws/
+
+# Data: never commit scans, downloads, or PII-shaped anything
+data/downloads/
+data/golden/
+data/out/
+data/artifacts/
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.pdf
+!docs/diagrams/*.png
+
+# Docker / localstack
+.localstack/
+volumes/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,38 @@
+version: "3.9"
+
+# Fully local, $0. AWS substitutes run in Docker; the real free-tier wiring
+# (S3 + API Gateway + Lambda router) is described in README Deployment design.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - localstack
+
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: ap-south-1
+    volumes:
+      - localstack-data:/var/lib/localstack
+
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    ports:
+      - "8050:8080"
+    environment:
+      LABEL_STUDIO_BASE_DATA_DIR: /label-studio/data
+    volumes:
+      - ls-data:/label-studio/data
+
+volumes:
+  localstack-data:
+  ls-data:
